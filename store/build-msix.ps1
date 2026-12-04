@@ -42,7 +42,7 @@ if (-not $makeappx) { Write-Host '::error::makeappx.exe (Windows SDK) not found 
 
 $msix = Join-Path $outDir "Folio_$version`_x64.msix"
 if (Test-Path $msix) { Remove-Item $msix -Force }
-& $makeappx.FullName pack /d $stage /p $msix /nologo
+& $makeappx.FullName pack /d $stage /p $msix
 if ($LASTEXITCODE -ne 0) { Write-Host "::error::makeappx failed (exit $LASTEXITCODE). See the lines above."; exit $LASTEXITCODE }
 
 $size = [math]::Round((Get-Item $msix).Length / 1MB, 1)
