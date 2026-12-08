@@ -40,7 +40,7 @@ $m = $m.Replace('__IDENTITY_NAME__', $env:MSIX_IDENTITY_NAME).Replace('__PUBLISH
 $makeappx = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\makeappx.exe" -ErrorAction SilentlyContinue | Sort-Object FullName -Descending | Select-Object -First 1
 if (-not $makeappx) { Write-Host '::error::makeappx.exe (Windows SDK) not found on this runner.'; exit 1 }
 
-$msix = Join-Path $outDir "Folio_$version`_x64.msix"
+$msix = Join-Path $outDir "Lite-PDF_$version`_x64.msix"
 if (Test-Path $msix) { Remove-Item $msix -Force }
 & $makeappx.FullName pack /d $stage /p $msix
 if ($LASTEXITCODE -ne 0) { Write-Host "::error::makeappx failed (exit $LASTEXITCODE). See the lines above."; exit $LASTEXITCODE }

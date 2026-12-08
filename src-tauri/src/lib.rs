@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 /// First command-line argument that points at an existing .pdf file.
-/// Windows passes the file path here when a PDF is opened with Folio.
+/// Windows passes the file path here when a PDF is opened with Lite PDF Reader and Editor.
 fn launch_path() -> Option<PathBuf> {
     std::env::args().skip(1).map(PathBuf::from).find(|p| {
         p.is_file()
@@ -32,5 +32,5 @@ pub fn run() {
             launch_file_bytes
         ])
         .run(tauri::generate_context!())
-        .expect("error while running Folio");
+        .expect("error while running Lite PDF Reader and Editor");
 }

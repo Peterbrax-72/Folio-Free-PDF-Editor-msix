@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Folio PDF Editor</title>
+<title>Lite PDF Reader and Editor</title>
 <meta name="description" content="Free PDF editor that runs in your browser. Edit text, annotate, sign, fill forms, organize, merge, split and compress. Works offline.">
 <meta name="theme-color" content="#0e6b7a">
 <style>
@@ -133,7 +133,7 @@ button{cursor:pointer}
 <body>
 <div id="app">
   <header class="top">
-    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h7M9 17h5"/></svg>Folio</div>
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h7M9 17h5"/></svg>Lite PDF</div>
     <input id="fname" aria-label="File name" value="document.pdf" spellcheck="false">
     <button class="btn" id="bSide" aria-label="Toggle pages panel">Pages</button>
     <div class="grp">
@@ -939,7 +939,7 @@ async function buildPdf(idxs){
   const m=S.meta;
   if(m.title)out.setTitle(m.title);if(m.author)out.setAuthor(m.author);if(m.subject)out.setSubject(m.subject);
   if(m.keywords)out.setKeywords(m.keywords.split(',').map(s=>s.trim()).filter(Boolean));
-  out.setProducer('Folio PDF Editor');
+  out.setProducer('Lite PDF Reader and Editor');
   return await out.save();
 }
 async function drawAnnot(out,page,a,dh,getFont,imgs){
