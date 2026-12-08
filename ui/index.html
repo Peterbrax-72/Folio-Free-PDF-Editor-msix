@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Folio PDF Editor</title>
+<title>Lite PDF Reader and Editor</title>
 <meta name="description" content="Free PDF editor that runs in your browser. Edit text, annotate, sign, fill forms, organize, merge, split and compress. Works offline.">
 <meta name="theme-color" content="#0e6b7a">
 <style>
@@ -133,7 +133,7 @@ button{cursor:pointer}
 <body>
 <div id="app">
   <header class="top">
-    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h7M9 17h5"/></svg>Folio</div>
+    <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 14h7M9 17h5"/></svg>Lite PDF</div>
     <input id="fname" aria-label="File name" value="document.pdf" spellcheck="false">
     <button class="btn" id="bSide" aria-label="Toggle pages panel">Pages</button>
     <div class="grp">
@@ -315,7 +315,7 @@ const HINTS={select:'Click a mark to move it. Drag the corner to resize. Delete 
  whiteout:'Drag to cover content with a white box.',redact:'Drag to cover content with a black box. Use Tools > Compress or flatten to remove the text underneath.',
  stamp:'Choose a stamp above, then click the page.',date:'Click the page to place today’s date.',tick:'Click to place a tick.',cross:'Click to place a cross.'};
 
-const APP_VERSION='0.1.0';
+const APP_VERSION='0.1.1';
 const S={sources:[],pages:[],cur:0,tool:'select',zoom:1.25,sel:null,undo:[],redo:[],pending:null,name:'document.pdf',meta:{},
   style:{color:'#d92d20',fill:'none',sw:2,size:16,font:'Helvetica',bold:false,italic:false,opacity:1},prevTool:'select',forms:[],dl:undefined};
 const textCache=new Map();
@@ -939,7 +939,7 @@ async function buildPdf(idxs){
   const m=S.meta;
   if(m.title)out.setTitle(m.title);if(m.author)out.setAuthor(m.author);if(m.subject)out.setSubject(m.subject);
   if(m.keywords)out.setKeywords(m.keywords.split(',').map(s=>s.trim()).filter(Boolean));
-  out.setProducer('Folio PDF Editor');
+  out.setProducer('Lite PDF Reader and Editor');
   return await out.save();
 }
 async function drawAnnot(out,page,a,dh,getFont,imgs){
